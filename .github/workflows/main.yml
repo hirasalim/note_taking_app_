@@ -17,12 +17,11 @@ jobs:
           channel: 'stable'
 
       - name: Build Web
-        run: |
-          cd app
-          flutter build web --base-href "/${{ github.event.repository.name }}/"
+        run: flutter build web --base-href "/${{ github.event.repository.name }}/"
 
       - name: Deploy to GitHub Pages
         uses: JamesIves/github-pages-deploy-action@v4
         with:
-          folder: app/build/web
+          folder: build/web
           branch: gh-pages
+          
